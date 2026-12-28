@@ -1,0 +1,173 @@
+{
+  "selected_model": "Random Forest",
+  "selection_rule": "lowest mean forward-in-time validation RMSE on training years",
+  "models_tuned_with_gridsearchcv": [
+    "Random Forest",
+    "XGBoost"
+  ],
+  "target_unit": "t/ha",
+  "mape_policy": "MAPE uses only test rows with actual yield >= 0.1 t/ha; smaller yields make percentage errors explode.",
+  "split": {
+    "method": "chronological hold-out by crop year",
+    "train_years": "1997-2015",
+    "test_years": "2016-2020",
+    "train_rows": 14122,
+    "test_rows": 3964,
+    "test_share_of_rows": 0.2192,
+    "rows_per_test_year": {
+      "2016": 960,
+      "2017": 992,
+      "2018": 982,
+      "2019": 993,
+      "2020": 37
+    },
+    "cv_strategy": "TimeSeriesSplit(3) over unique training years",
+    "cv_folds": [
+      {
+        "fit_years": "1997-2003",
+        "validation_years": "2004-2007",
+        "fit_rows": 4429,
+        "validation_rows": 2988
+      },
+      {
+        "fit_years": "1997-2007",
+        "validation_years": "2008-2011",
+        "fit_rows": 7417,
+        "validation_rows": 3189
+      },
+      {
+        "fit_years": "1997-2011",
+        "validation_years": "2012-2015",
+        "fit_rows": 10606,
+        "validation_rows": 3516
+      }
+    ]
+  },
+  "models": {
+    "Median baseline": {
+      "role": "reference only",
+      "tuned": "baseline config",
+      "cv_rmse_mean": 12.189843024100853,
+      "cv_rmse_std": 0.366190304561608,
+      "train_RMSE": 12.135412156100086,
+      "test_MAE": 3.884079043683905,
+      "test_MSE": 160.3971704623739,
+      "test_RMSE": 12.664800450949627,
+      "test_R2": -0.08659379809019407,
+      "test_MAPE_percent": 69.84844565347719,
+      "test_MAPE_rows_used": 3952,
+      "test_MAPE_rows_excluded": 12,
+      "train_time_seconds": 0.03,
+      "params": "{\"strategy\": \"median\"}",
+      "selected": false
+    },
+    "Multiple Linear Regression": {
+      "role": "required",
+      "tuned": "baseline config",
+      "cv_rmse_mean": 6.349390151732496,
+      "cv_rmse_std": 0.17736254932325446,
+      "train_RMSE": 6.229754970365312,
+      "test_MAE": 2.818225816807036,
+      "test_MSE": 42.30685995772469,
+      "test_RMSE": 6.504372372314234,
+      "test_R2": 0.7133966171958266,
+      "test_MAPE_percent": 178.1221887082761,
+      "test_MAPE_rows_used": 3952,
+      "test_MAPE_rows_excluded": 12,
+      "train_time_seconds": 0.08,
+      "params": "{}",
+      "selected": false
+    },
+    "Random Forest": {
+      "role": "required",
+      "tuned": "GridSearchCV",
+      "cv_rmse_mean": 3.104279691528516,
+      "cv_rmse_std": 0.34522174704932485,
+      "train_RMSE": 1.2690209795044889,
+      "test_MAE": 1.0261085477584726,
+      "test_MSE": 16.012476914633492,
+      "test_RMSE": 4.001559310398072,
+      "test_R2": 0.8915251556037602,
+      "test_MAPE_percent": 25.88059584109374,
+      "test_MAPE_rows_used": 3952,
+      "test_MAPE_rows_excluded": 12,
+      "train_time_seconds": 34.64,
+      "params": "{\"n_estimators\": 100, \"max_depth\": null, \"max_features\": 1.0, \"min_samples_leaf\": 2}",
+      "selected": true
+    },
+    "Gradient Boosting": {
+      "role": "required",
+      "tuned": "baseline config",
+      "cv_rmse_mean": 3.791422087529977,
+      "cv_rmse_std": 0.3975451507546696,
+      "train_RMSE": 3.0590522251055385,
+      "test_MAE": 1.6293262651069629,
+      "test_MSE": 21.081826900351192,
+      "test_RMSE": 4.5914950615623225,
+      "test_R2": 0.8571833761387564,
+      "test_MAPE_percent": 75.99620807969839,
+      "test_MAPE_rows_used": 3952,
+      "test_MAPE_rows_excluded": 12,
+      "train_time_seconds": 2.43,
+      "params": "{\"n_estimators\": 150, \"max_depth\": 3, \"max_features\": null, \"min_samples_leaf\": 1, \"learning_rate\": 0.1}",
+      "selected": false
+    },
+    "XGBoost": {
+      "role": "required",
+      "tuned": "GridSearchCV",
+      "cv_rmse_mean": 3.1087279319763184,
+      "cv_rmse_std": 0.2050043707527746,
+      "train_RMSE": 0.5952232804611909,
+      "test_MAE": 1.054265095070466,
+      "test_MSE": 14.730191293502028,
+      "test_RMSE": 3.83799313359235,
+      "test_R2": 0.9002118649720438,
+      "test_MAPE_percent": 38.78316686704834,
+      "test_MAPE_rows_used": 3952,
+      "test_MAPE_rows_excluded": 12,
+      "train_time_seconds": 5.37,
+      "params": "{\"n_estimators\": 300, \"max_depth\": 6, \"learning_rate\": 0.2}",
+      "selected": false
+    }
+  },
+  "feature_importance_method": "feature_importances_ of the fitted tree ensemble",
+  "top_inputs_by_importance": [
+    {
+      "input": "Crop",
+      "importance": 0.6936563282422666
+    },
+    {
+      "input": "State",
+      "importance": 0.1505670873320574
+    },
+    {
+      "input": "log_area",
+      "importance": 0.11110933161791049
+    },
+    {
+      "input": "Annual_Rainfall",
+      "importance": 0.02618699715323009
+    },
+    {
+      "input": "fertilizer_per_hectare",
+      "importance": 0.010919907824577026
+    },
+    {
+      "input": "pesticide_per_hectare",
+      "importance": 0.005556117412019092
+    },
+    {
+      "input": "Season",
+      "importance": 0.0020042304179393178
+    }
+  ],
+  "leakage_checks": {
+    "no_leakage_columns_in_features": true,
+    "train_test_years_disjoint": true,
+    "every_cv_fold_validates_on_later_years": true,
+    "test_rows_with_crop_unseen_in_training": 10,
+    "test_rows_with_state_unseen_in_training": 0,
+    "test_rows_with_season_unseen_in_training": 0,
+    "test_rows_with_crop_state_season_unseen_in_training": 258
+  }
+}
