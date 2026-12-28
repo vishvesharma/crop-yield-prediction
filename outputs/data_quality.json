@@ -1,0 +1,135 @@
+{
+  "raw_rows": 19689,
+  "raw_columns": [
+    "Crop",
+    "Crop_Year",
+    "Season",
+    "State",
+    "Area",
+    "Production",
+    "Annual_Rainfall",
+    "Fertilizer",
+    "Pesticide",
+    "Yield"
+  ],
+  "missing_values_raw": {
+    "Crop": 0,
+    "Crop_Year": 0,
+    "Season": 0,
+    "State": 0,
+    "Area": 0,
+    "Production": 0,
+    "Annual_Rainfall": 0,
+    "Fertilizer": 0,
+    "Pesticide": 0,
+    "Yield": 0
+  },
+  "steps": [
+    {
+      "step": "exact_duplicates",
+      "rows_removed": 0,
+      "rows_remaining": 19689,
+      "reason": "Identical rows (all 10 columns equal)."
+    },
+    {
+      "step": "missing_values",
+      "rows_removed": 0,
+      "rows_remaining": 19689,
+      "reason": "Missing target or required input."
+    },
+    {
+      "step": "nonpositive_area",
+      "rows_removed": 0,
+      "rows_remaining": 19689,
+      "reason": "Area <= 0 cannot define a yield."
+    },
+    {
+      "step": "non_tonne_or_aggregate_crops",
+      "rows_removed": 1228,
+      "rows_remaining": 18461,
+      "reason": "Coconut (nuts) and Cotton/Jute/Mesta/Sannhamp (bales) are not in t/ha; 'Oilseeds total' is an aggregate, not a crop."
+    },
+    {
+      "step": "zero_yield_or_production",
+      "rows_removed": 81,
+      "rows_remaining": 18380,
+      "reason": "State-level zero production treated as unreported, not as a verified failure."
+    },
+    {
+      "step": "yield_inconsistent_with_production_area",
+      "rows_removed": 231,
+      "rows_remaining": 18149,
+      "reason": "Yield / (Production / Area) outside [0.5, 2.0]."
+    },
+    {
+      "step": "implausible_yield",
+      "rows_removed": 63,
+      "rows_remaining": 18086,
+      "reason": "Yield > 10 x the crop's median yield (median from training years < 2016)."
+    }
+  ],
+  "numeric_conversion_failures": {
+    "Crop_Year": 0,
+    "Area": 0,
+    "Production": 0,
+    "Annual_Rainfall": 0,
+    "Fertilizer": 0,
+    "Pesticide": 0,
+    "Yield": 0
+  },
+  "duplicate_keys_after_dedup": 0,
+  "clean_rows": 18086,
+  "rows_removed_total": 1603,
+  "clean_columns": [
+    "row_id",
+    "Crop",
+    "Crop_Year",
+    "Season",
+    "State",
+    "Area",
+    "Production",
+    "Annual_Rainfall",
+    "Fertilizer",
+    "Pesticide",
+    "Yield",
+    "log_area",
+    "fertilizer_per_hectare",
+    "pesticide_per_hectare"
+  ],
+  "n_crops": 49,
+  "n_states": 30,
+  "n_seasons": 6,
+  "years": "1997-2020",
+  "missing_values_clean": {
+    "row_id": 0,
+    "Crop": 0,
+    "Crop_Year": 0,
+    "Season": 0,
+    "State": 0,
+    "Area": 0,
+    "Production": 0,
+    "Annual_Rainfall": 0,
+    "Fertilizer": 0,
+    "Pesticide": 0,
+    "Yield": 0,
+    "log_area": 0,
+    "fertilizer_per_hectare": 0,
+    "pesticide_per_hectare": 0
+  },
+  "target_summary_clean": {
+    "count": 18086.0,
+    "mean": 4.2882,
+    "std": 11.8008,
+    "min": 0.0036,
+    "25%": 0.6,
+    "50%": 1.0033,
+    "75%": 2.2174,
+    "max": 165.0
+  },
+  "target_skewness_clean": 5.548,
+  "n_model_features": 7,
+  "n_engineered_features": 3,
+  "fertilizer_rate_unique_per_year": true,
+  "pesticide_rate_unique_per_year": true,
+  "rainfall_unique_per_state_year": true
+}
